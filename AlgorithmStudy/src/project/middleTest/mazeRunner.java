@@ -39,10 +39,12 @@ import java.util.*;
 public class mazeRunner {
     static int N;
     static int M;
+
     static int[][] maze;
     static boolean[][] visited;
     static int[][] dist;
     static ArrayDeque<int []> queue;
+    
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         N = scanner.nextInt();

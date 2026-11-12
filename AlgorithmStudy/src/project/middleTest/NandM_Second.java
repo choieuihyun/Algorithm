@@ -57,6 +57,7 @@ public class NandM_Second {
 
     // 이미 계산한 내용은 건너가되, 중복은 허용시켜야한다?
     static void backtrack(int count) {
+        // 두자리 되면 출력해야하니까 count == M 에서 닫는거지
         if (count == M) {
             for (int i : picked) {
                 sb.append(i).append(' ');
@@ -65,6 +66,7 @@ public class NandM_Second {
             return;
         }
 
+        // 여기에서 backtrack 조건 만드는거고.
         for (int i = 1; i <= N; i++) {
             // 방문한 곳이면 패스하고
             if (visited[i]) {
