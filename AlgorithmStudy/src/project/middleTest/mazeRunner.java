@@ -56,6 +56,7 @@ public class mazeRunner {
         dist = new int[N][M];
         queue = new ArrayDeque<int[]>();
 
+        // 초기값 세팅
         queue.offer(new int[]{0,0});
         dist[0][0] = 1;
         visited[0][0] = true;
@@ -96,18 +97,25 @@ public class mazeRunner {
         // queue가 비어있지 않아야 시작
         while(!queue.isEmpty()) {
             // 거리측정 시작할 인덱스
+            // Queue에는 좌표가 들어간다고 보면 되지.
             int[] current = queue.poll();
 
             for (int i = 0; i < 4; i++) {
+
+                // 현재 위치의 X좌표는 좌표(배열)에서 0번 인덱스
+                // 현재 위치의 Y좌표는 좌표(배열)에서 1번 인덱스
                 int cr = current[0];
                 int cc = current[1];
 
+                // 다음 위치(nr, nc) 는 방향(dr, dc)를 현재 위치(cr, cc)에서 더한 위치
                 int nr = cr + dr[i];
                 int nc = cc + dc[i];
 
                 if (nr >= 0 && nr < N && nc >= 0 && nc < M
                     && !visited[nr][nc] && maze[nr][nc] == 1
                 ) {
+                    // bfs 자체가 dist 격자에 이 문제의 목적지(N+1, M+1)까지 1씩 더해서 가는거임.
+                    // 도착 지점에 거리가 찍히게 되는 구조.
                     dist[nr][nc] = dist[cr][cc] + 1;
                     visited[nr][nc] = true;
                     queue.offer(new int[]{nr, nc});
